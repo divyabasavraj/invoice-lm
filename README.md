@@ -4,9 +4,13 @@ A small vision-language model, fine-tuned on a laptop, that reads Indian GST inv
 
 A LoRA fine-tune of Qwen3-VL-4B (6 h on an M5 MacBook) gets every critical field right on 73% of test invoices, against 60% for Qwen2.5-VL-7B, and runs 3× faster (25 s vs 77 s per invoice).
 
-Status: model trained and evaluated on synthetic data; Gemini baseline and a real-photo test still to do. See [PLAN.md](PLAN.md), the [project log](docs/PROJECT_LOG.md) and [full results](docs/RESULTS.md).
+Status: model trained and evaluated on synthetic data. Gemini 3.8 Flash baseline: a 3-invoice smoke test scored 100% (at ~74 s per invoice); the full 60-invoice run is still to finish. A real-photo test is still to do. See [PLAN.md](PLAN.md), the [project log](docs/PROJECT_LOG.md) and [full results](docs/RESULTS.md).
 
 On Hugging Face: the adapter, [Divya52/invoicelm-qwen3vl-4b-lora](https://huggingface.co/Divya52/invoicelm-qwen3vl-4b-lora), and the dataset, [Divya52/indian-gst-invoices](https://huggingface.co/datasets/Divya52/indian-gst-invoices) (2,064 invoices, CC BY 4.0).
+
+<p align="center"><img src="docs/images/sample_photo_invoice.jpg" width="420" alt="A synthetic Indian GST tax invoice photographed at an angle: Shree Solutions, West Bengal, billing Sri Marketing Private Limited, Maharashtra; two line items with IGST; grand total Rs. 2,20,337.00"></p>
+
+*A test invoice in "phone photo" style (synthetic, from the dataset). The fine-tuned model read 15 of 16 fields correctly, including all the tax totals. It misread the supplier's GSTIN, but the code validator caught it (`supplier_gstin_valid` failed), so the invoice was flagged for review instead of reaching a filing. That's the design: the model reads, code checks.*
 
 ## Results
 Same 60 synthetic test invoices for every model, 1,024 px, all local on a 16 GB M5 MacBook:
